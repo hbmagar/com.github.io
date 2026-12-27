@@ -29,7 +29,7 @@ menu.addEventListener('click', e => {
   const button = e.target.closest('button');
   if (!button) return;
   choice = button.dataset.value;
-  try { localStorage.setItem(KEY, choice); } catch {}
+  try { localStorage.setItem(KEY, choice); } catch { }
   apply();
   setOpen(false);
   toggle.focus();
