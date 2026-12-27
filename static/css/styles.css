@@ -1546,3 +1546,32 @@ body {
   .desktop-nav,.header-actions .btn{display:none !important}
   .mobile-toggle{display:flex}
 }
+
+/* ===== BANNER CONTENT: vertical middle + responsive ===== */
+.banner{display:grid;grid-template-columns:minmax(0,1fr);min-height:max(640px,100svh)}
+.banner .banner-swiper{position:relative;inset:auto;width:100%;min-width:0}
+.banner .swiper-slide.banner-slide{display:flex;flex-direction:column;justify-content:center;height:auto;padding:110px 0;box-sizing:border-box}
+.banner .banner-slide>.container{width:100%;flex:0 0 auto}
+.banner .banner-content{display:flex;flex-direction:column;align-items:flex-start;width:100%;max-width:760px}
+.banner .banner-content .banner-title{font-size:clamp(2rem,1.2rem + 3.4vw,3.9rem);margin:0 0 20px}
+.banner .banner-content p{font-size:clamp(1rem,.93rem + .35vw,1.2rem);margin:0 0 32px}
+
+@media (max-width:575.98px){
+  .banner .swiper-slide.banner-slide{padding:96px 0 104px}
+  .banner .banner-slide>.container{padding-inline:20px}
+  .banner .eyebrow{font-size:.68rem;letter-spacing:.08em;margin-bottom:14px}
+  .banner .banner-content p{margin-bottom:24px}
+  .banner .banner-content>.d-flex{width:100%}
+  .banner .banner-content .btn{width:100%;white-space:normal}
+  .banner-bar{bottom:28px;padding-inline:20px}
+}
+
+/* short screens: landscape phones, small laptops */
+@media (max-height:600px){
+  .banner{min-height:100svh}
+  .banner .swiper-slide.banner-slide{padding:92px 0 80px}
+  .banner .banner-content .banner-title{font-size:clamp(1.6rem,6vh,2.4rem);margin-bottom:12px}
+  .banner .banner-content p{font-size:.95rem;margin-bottom:18px}
+  .banner .eyebrow{margin-bottom:10px}
+  .banner-bar{bottom:20px}
+}

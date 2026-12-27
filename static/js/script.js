@@ -291,7 +291,7 @@
       observer: true,
       observeParents: true,
       keyboard: { enabled: true, onlyInViewport: true },
-      autoplay: REDUCED_MOTION ? false : { delay: 600, disableOnInteraction: false, pauseOnMouseEnter: true },
+      autoplay: REDUCED_MOTION ? false : { delay: 600, disableOnInteraction: false, pauseOnMouseEnter: false },
       pagination: {
         el: '.banner-controls',
         clickable: true,
