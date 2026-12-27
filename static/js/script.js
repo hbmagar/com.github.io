@@ -1,7 +1,6 @@
 /* ============================================================
    APP LOGIC & MEGA MENU CONTROLLER
-   External script — safe to include on any page with
-   <script src="app.js" defer></script>
+   Bootstrap 6.0.0-alpha.2 compatible
    ============================================================ */
 (function (window, document) {
   'use strict';
@@ -33,17 +32,22 @@
   }
 
   function smoothScrollTo(top) {
-    window.scrollTo({ top: top, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+    window.scrollTo({
+      top: top,
+      behavior: REDUCED_MOTION ? 'auto' : 'smooth'
+    });
   }
 
   /* ==========================================================
      1. MEGA MENU (desktop)
-     Returns { showMenu, hideAllMenus } so other modules can use it.
      ========================================================== */
   function initMegaMenu() {
     const items = $$('.nav-item-custom[data-menu]');
     const backdrop = $('#megaBackdrop');
-    const noop = { showMenu: function () {}, hideAllMenus: function () {} };
+    const noop = {
+      showMenu: function () {},
+      hideAllMenus: function () {}
+    };
 
     if (!items.length) return noop;
 
@@ -70,7 +74,6 @@
     function showMenu(item) {
       clearHideTimer();
 
-      // Close every other menu instantly
       items.forEach(other => {
         if (other !== item) setItemState(other, false);
       });
@@ -81,6 +84,7 @@
 
     function hideAllMenus() {
       if (!isAnyOpen() && !(backdrop && backdrop.classList.contains('active'))) return;
+
       clearHideTimer();
       items.forEach(item => setItemState(item, false));
       if (backdrop) backdrop.classList.remove('active');
@@ -99,11 +103,9 @@
       on(trigger, 'mouseenter', () => showMenu(item));
       on(trigger, 'mouseleave', startHideTimer);
 
-      // Entering the panel cancels the grace timer (fixes the "move down" bug)
       on(menu, 'mouseenter', clearHideTimer);
       on(menu, 'mouseleave', startHideTimer);
 
-      // Keyboard / click / touch accessibility
       on(trigger, 'click', event => {
         event.preventDefault();
         if (item.classList.contains('mega-open')) {
@@ -117,11 +119,15 @@
     });
 
     on(backdrop, 'click', hideAllMenus);
+
     on(document, 'keydown', event => {
       if (event.key === 'Escape') hideAllMenus();
     });
 
-    return { showMenu: showMenu, hideAllMenus: hideAllMenus };
+    return {
+      showMenu: showMenu,
+      hideAllMenus: hideAllMenus
+    };
   }
 
   /* ==========================================================
@@ -137,17 +143,20 @@
     });
 
     on(window, 'scroll', update, { passive: true });
-    update(); // set initial state
+    update();
   }
 
   /* ==========================================================
      3. MOBILE DRAWER
-     Returns { open, close, toggle }
      ========================================================== */
   function initMobileDrawer() {
     const toggle = $('#mobileToggle');
     const drawer = $('#mobileDrawer');
-    const noop = { open: function () {}, close: function () {}, toggle: function () {} };
+    const noop = {
+      open: function () {},
+      close: function () {},
+      toggle: function () {}
+    };
 
     if (!toggle || !drawer) return noop;
 
@@ -180,20 +189,23 @@
 
     on(toggle, 'click', toggleDrawer);
 
-    // Close after tapping any link inside the drawer
-    $$('a', drawer).forEach(link => on(link, 'click', close));
+    $$('a', drawer).forEach(link => {
+      on(link, 'click', close);
+    });
 
-    // Close on Escape
     on(document, 'keydown', event => {
       if (event.key === 'Escape' && isOpen) close();
     });
 
-    return { open: open, close: close, toggle: toggleDrawer };
+    return {
+      open: open,
+      close: close,
+      toggle: toggleDrawer
+    };
   }
 
   /* ==========================================================
-     4. SPA ROUTER (data-view / data-nav)
-     Returns { showView, getCurrentView }
+     4. SPA ROUTER
      ========================================================== */
   function initRouter(onNavigate) {
     const views = $$('.view');
@@ -203,6 +215,7 @@
       if (!name || !views.length) return false;
 
       let matched = false;
+
       views.forEach(view => {
         const isMatch = view.dataset.view === name;
         view.style.display = isMatch ? 'block' : 'none';
@@ -213,7 +226,9 @@
 
       currentView = name;
       smoothScrollTo(0);
+
       if (typeof onNavigate === 'function') onNavigate(name);
+
       return true;
     }
 
@@ -225,23 +240,30 @@
       on(link, 'click', event => {
         const name = link.dataset.nav;
         if (!name) return;
+
         if (showView(name)) event.preventDefault();
       });
     });
 
-    return { showView: showView, getCurrentView: getCurrentView };
+    return {
+      showView: showView,
+      getCurrentView: getCurrentView
+    };
   }
 
   /* ==========================================================
-     5. SEARCH MODAL
+     5. SEARCH DIALOG — Bootstrap 6 native dialog
      ========================================================== */
   function initSearch() {
-    const modal = $('#searchModal');
+    const dialog = $('#searchDialog');
     const input = $('#searchInput');
     const suggestions = $('#searchSuggestions');
-    if (!modal || !input) return;
 
-    on(modal, 'shown.bs.modal', () => input.focus());
+    if (!dialog || !input) return;
+
+    on(dialog, 'shown.bs.dialog', () => {
+      input.focus();
+    });
 
     on(input, 'input', event => {
       if (!suggestions) return;
@@ -250,18 +272,63 @@
   }
 
   /* ==========================================================
-     6. HERO DOTS
+     6. BANNER SLIDER (Swiper)
      ========================================================== */
-  function initHeroDots() {
-    const dots = $$('.hero-dot');
-    if (!dots.length) return;
+  function initBanner() {
+    const el = $('.banner-swiper');
+    if (!el || !window.Swiper) return;
 
-    dots.forEach(dot => {
-      on(dot, 'click', () => {
-        dots.forEach(other => other.classList.remove('active'));
-        dot.classList.add('active');
-      });
+    const swiper = new window.Swiper(el, {
+      loop: true,
+      speed: REDUCED_MOTION ? 0 : 1000,
+      parallax: !REDUCED_MOTION,
+      observer: true,
+      observeParents: true,
+      keyboard: { enabled: true, onlyInViewport: true },
+      autoplay: REDUCED_MOTION ? false : { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
+      pagination: {
+        el: '.banner-controls',
+        clickable: true,
+        bulletClass: 'banner-dot',
+        bulletActiveClass: 'active',
+        renderBullet: (i, cls) => '<button type="button" class="' + cls + '" aria-label="Show slide ' + (i + 1) + '"></button>'
+      }
     });
+
+    const pause = $('.banner-pause');
+    if (pause && REDUCED_MOTION) pause.hidden = true;
+    on(pause, 'click', () => {
+      const stop = pause.getAttribute('aria-pressed') !== 'true';
+      swiper.params.autoplay.pauseOnMouseEnter = !stop;
+      stop ? swiper.autoplay.stop() : swiper.autoplay.start();
+      pause.setAttribute('aria-pressed', String(stop));
+      pause.textContent = stop ? 'Play' : 'Pause';
+    });
+  }
+
+  /* ==========================================================
+     7a. TRANSPARENT HEADER + MOVE TOP
+     ========================================================== */
+  function initChrome() {
+    const header = $('#header');
+    const home = $('.view[data-view="home"]');
+    const top = $('#movetop');
+
+    const update = rafThrottle(() => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (header && home) header.classList.toggle('is-top', y <= 8 && home.style.display !== 'none');
+      if (top) {
+        top.classList.toggle('show', y > 300);
+        top.style.setProperty('--progress', max > 0 ? Math.min(y / max, 1) : 0);
+      }
+    });
+
+    on(window, 'scroll', update, { passive: true });
+    on(window, 'resize', update);
+    if (home) new MutationObserver(update).observe(home, { attributes: true, attributeFilter: ['style'] });
+    on(top, 'click', () => smoothScrollTo(0));
+    update();
   }
 
   /* ==========================================================
@@ -272,6 +339,7 @@
     if (!track) return;
 
     const STEP = 360;
+
     const scrollBy = offset => track.scrollBy({
       left: offset,
       behavior: REDUCED_MOTION ? 'auto' : 'smooth'
@@ -288,7 +356,6 @@
     const reveals = $$('.reveal');
     if (!reveals.length) return;
 
-    // Graceful fallback for old browsers
     if (!('IntersectionObserver' in window)) {
       reveals.forEach(el => el.classList.add('visible'));
       return;
@@ -312,7 +379,6 @@
     const megaMenu = initMegaMenu();
     const drawer = initMobileDrawer();
 
-    // Single "close everything" routine shared by router + scroll
     function closeAllOverlays() {
       megaMenu.hideAllMenus();
       drawer.close();
@@ -323,17 +389,17 @@
     const router = initRouter(() => closeAllOverlays());
 
     initSearch();
-    initHeroDots();
+    initBanner();
+    initChrome();
     initStoryCarousel();
     initScrollReveal();
 
-    // Initial route (honours #hash when present)
     const initialView = (window.location.hash || '').replace('#', '');
+
     if (!router.showView(initialView)) {
       router.showView('home');
     }
 
-    /* Public API — handy for other scripts / debugging */
     window.App = {
       showView: router.showView,
       getCurrentView: router.getCurrentView,
@@ -347,4 +413,5 @@
   } else {
     init();
   }
+
 })(window, document);
