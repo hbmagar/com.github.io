@@ -38,6 +38,7 @@
     });
   }
 
+
   /* ==========================================================
      1. MEGA MENU (desktop)
      ========================================================== */
@@ -45,8 +46,8 @@
     const items = $$('.nav-item-custom[data-menu]');
     const backdrop = $('#megaBackdrop');
     const noop = {
-      showMenu: function () {},
-      hideAllMenus: function () {}
+      showMenu: function () { },
+      hideAllMenus: function () { }
     };
 
     if (!items.length) return noop;
@@ -153,9 +154,9 @@
     const toggle = $('#mobileToggle');
     const drawer = $('#mobileDrawer');
     const noop = {
-      open: function () {},
-      close: function () {},
-      toggle: function () {}
+      open: function () { },
+      close: function () { },
+      toggle: function () { }
     };
 
     if (!toggle || !drawer) return noop;
@@ -278,14 +279,19 @@
     const el = $('.banner-swiper');
     if (!el || !window.Swiper) return;
 
+    const banner = el.closest('.banner');
     const swiper = new window.Swiper(el, {
+      navigation: { prevEl: '.banner-prev', nextEl: '.banner-next' },
+      on: {
+        autoplayTimeLeft: (s, time, left) => banner.style.setProperty('--slide-progress', Math.min(Math.max(1 - left, 0), 1))
+      },
       loop: true,
       speed: REDUCED_MOTION ? 0 : 1000,
       parallax: !REDUCED_MOTION,
       observer: true,
       observeParents: true,
       keyboard: { enabled: true, onlyInViewport: true },
-      autoplay: REDUCED_MOTION ? false : { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
+      autoplay: REDUCED_MOTION ? false : { delay: 600, disableOnInteraction: false, pauseOnMouseEnter: true },
       pagination: {
         el: '.banner-controls',
         clickable: true,
