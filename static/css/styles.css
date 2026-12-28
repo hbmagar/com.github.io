@@ -1167,7 +1167,7 @@ p {
 
 .footer-brand img {
   height: 50px;
-  background: #fff;
+  background: transparent;
   padding: 5px;
   margin-bottom: 18px;
 }

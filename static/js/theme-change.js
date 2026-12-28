@@ -1,6 +1,6 @@
 const KEY = 'theme';
 const root = document.documentElement;
-const system = matchMedia('(prefers-color-scheme: dark)');
+const system = matchMedia('(prefers-color-scheme: light)');
 const toggle = document.getElementById('themeToggle');
 const menu = document.getElementById('themeMenu');
 
