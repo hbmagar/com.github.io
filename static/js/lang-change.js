@@ -1,7 +1,7 @@
 (function () {
   'use strict';
-  const SHORT = { 'en-US': 'Eng', ne: 'Nep', 'zh-CN': 'Chi', ko: 'Kor', ja: 'Jpn', ru: 'Rus', 'fr-CA': 'Fra', 'pt-BR': 'Por', 'en-AU': 'Eng' };
-  // column order of each row below; en-US and en-AU keep the page's English
+  const SHORT = { 'en-US': 'Eng', ne: 'Nep', 'zh-CN': 'Chi', ko: 'Kor', ja: 'Jpn', ru: 'Rus', 'fr-CA': 'Fra', 'pt-BR': 'Por' };
+  // column order of each row below; en-US keeps the page's English
   const COLS = ['ne', 'zh-CN', 'ko', 'ja', 'ru', 'fr-CA', 'pt-BR'];
   const DICT = {
  "Products": [
@@ -58,15 +58,7 @@
   "Sombre",
   "Escuro"
  ],
- "System": [
-  "प्रणाली",
-  "跟随系统",
-  "시스템",
-  "システム",
-  "Системная",
-  "Système",
-  "Sistema"
- ],
+ "Auto": ["अटो", "自动", "자동", "自動", "Авто", "Auto", "Automático"],
  "Enterprise Technology Partner": [
   "इन्टरप्राइज प्रविधि साझेदार",
   "企业技术合作伙伴",
