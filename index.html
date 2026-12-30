@@ -7,11 +7,8 @@
   <link rel="icon" type="image/x-icon" href="./static/images/hb.ico">
   <title>CyberSecurity IT</title>
   <script>
-    (function () {
-      var t; try { t = localStorage.getItem('theme'); } catch (e) { }
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = document.documentElement.dataset.bsTheme = t;
-    })();
+    // every load starts as System, shown light
+    document.documentElement.dataset.theme = document.documentElement.dataset.bsTheme = 'light';
   </script>
   <!-- Bootstrap 6.0.0-alpha.2 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -465,6 +462,23 @@
             <path d="m21 21-4.35-4.35" />
           </svg>
         </button>
+        <div class="lang-picker">
+          <button type="button" class="icon-btn" id="langToggle" aria-haspopup="true" aria-expanded="false"
+            aria-controls="langMenu" aria-label="Language: United States">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-translate"><path d="M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286zm1.634-.736L5.5 3.956h-.049l-.679 2.022z"/><path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm7.138 9.995q.289.451.63.846c-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6 6 0 0 1-.415-.492 2 2 0 0 1-.94.31"/></svg><span id="langShort">Eng</span>
+          </button>
+          <div class="theme-list lang-list" id="langMenu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-lang="en-US" aria-checked="true">United States <small lang="en-US">English</small></button>
+            <button type="button" role="menuitemradio" data-lang="ne" aria-checked="false">Nepali <small lang="ne">नेपाली</small></button>
+            <button type="button" role="menuitemradio" data-lang="zh-CN" aria-checked="false">China <small lang="zh-CN">中文</small></button>
+            <button type="button" role="menuitemradio" data-lang="ko" aria-checked="false">Korea <small lang="ko">한국어</small></button>
+            <button type="button" role="menuitemradio" data-lang="ja" aria-checked="false">Japan <small lang="ja">日本語</small></button>
+            <button type="button" role="menuitemradio" data-lang="ru" aria-checked="false">Russia <small lang="ru">Русский</small></button>
+            <button type="button" role="menuitemradio" data-lang="fr-CA" aria-checked="false">Canada <small lang="fr-CA">Français</small></button>
+            <button type="button" role="menuitemradio" data-lang="pt-BR" aria-checked="false">Brazil <small lang="pt-BR">Português</small></button>
+            <button type="button" role="menuitemradio" data-lang="en-AU" aria-checked="false">Australia <small lang="en-AU">English</small></button>
+          </div>
+        </div>
         <div class="theme-picker">
           <button type="button" class="icon-btn" id="themeToggle" data-choice="system" aria-haspopup="true"
             aria-expanded="false" aria-controls="themeMenu" aria-label="Color theme">
@@ -473,14 +487,7 @@
                 <circle cx="12" cy="12" r="4" />
                 <path
                   d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19" />
-              </svg></span><span class="t-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" />
-              </svg></span><span class="t-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="12" rx="2" />
-                <path d="M8 21h8M12 16v5" />
-              </svg></span>
+              </svg></span><span class="t-dark"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-moon-stars"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></span><span class="t-system"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-cloud-sun"><path d="M7 8a3.5 3.5 0 0 1 3.5 3.555.5.5 0 0 0 .624.492A1.503 1.503 0 0 1 13 13.5a1.5 1.5 0 0 1-1.5 1.5H3a2 2 0 1 1 .1-3.998.5.5 0 0 0 .51-.375A3.5 3.5 0 0 1 7 8m4.473 3a4.5 4.5 0 0 0-8.72-.99A3 3 0 0 0 3 16h8.5a2.5 2.5 0 0 0 0-5z"/><path d="M10.5 1.5a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm3.743 1.964a.5.5 0 1 0-.707-.707l-.708.707a.5.5 0 0 0 .708.708zm-7.779-.707a.5.5 0 0 0-.707.707l.707.708a.5.5 0 1 0 .708-.708zm1.734 3.374a2 2 0 1 1 3.296 2.198q.3.423.516.898a3 3 0 1 0-4.84-3.225q.529.017 1.028.129m4.484 4.074c.6.215 1.125.59 1.522 1.072a.5.5 0 0 0 .039-.742l-.707-.707a.5.5 0 0 0-.854.377M14.5 6.5a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z"/></svg></span>
           </button>
           <div class="theme-list" id="themeMenu" role="menu" hidden>
             <button type="button" role="menuitemradio" data-value="light"><svg viewBox="0 0 24 24" fill="none"
@@ -489,18 +496,11 @@
                 <path
                   d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19" />
               </svg> Light</button>
-            <button type="button" role="menuitemradio" data-value="dark"><svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" />
-              </svg> Dark</button>
-            <button type="button" role="menuitemradio" data-value="system"><svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="12" rx="2" />
-                <path d="M8 21h8M12 16v5" />
-              </svg> System</button>
+            <button type="button" role="menuitemradio" data-value="dark"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-moon-stars"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg> Dark</button>
+            <button type="button" role="menuitemradio" data-value="system"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-cloud-sun"><path d="M7 8a3.5 3.5 0 0 1 3.5 3.555.5.5 0 0 0 .624.492A1.503 1.503 0 0 1 13 13.5a1.5 1.5 0 0 1-1.5 1.5H3a2 2 0 1 1 .1-3.998.5.5 0 0 0 .51-.375A3.5 3.5 0 0 1 7 8m4.473 3a4.5 4.5 0 0 0-8.72-.99A3 3 0 0 0 3 16h8.5a2.5 2.5 0 0 0 0-5z"/><path d="M10.5 1.5a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm3.743 1.964a.5.5 0 1 0-.707-.707l-.708.707a.5.5 0 0 0 .708.708zm-7.779-.707a.5.5 0 0 0-.707.707l.707.708a.5.5 0 1 0 .708-.708zm1.734 3.374a2 2 0 1 1 3.296 2.198q.3.423.516.898a3 3 0 1 0-4.84-3.225q.529.017 1.028.129m4.484 4.074c.6.215 1.125.59 1.522 1.072a.5.5 0 0 0 .039-.742l-.707-.707a.5.5 0 0 0-.854.377M14.5 6.5a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z"/></svg> System</button>
           </div>
         </div>
-        <a href="#" class="btn btn-brand-primary" data-nav="support">Get IT Support</a>
+        
         <button class="mobile-toggle" id="mobileToggle" aria-label="Open Menu">
           <span></span><span></span><span></span>
         </button>
@@ -640,6 +640,7 @@
       <section class="banner" aria-roledescription="carousel" aria-label="Highlights">
         <div class="swiper banner-swiper">
           <div class="swiper-wrapper">
+
             <div class="swiper-slide banner-slide">
               <div class="banner-bg" data-swiper-parallax="35%">
                 <!-- Slide 1 image: change src to use your own photo -->
@@ -648,13 +649,31 @@
               <div class="container">
                 <div class="banner-content">
                   <span class="eyebrow" data-swiper-parallax="-200">Enterprise Technology Partner</span>
-                  <h1 class="banner-title" data-swiper-parallax="-400">Software Development &amp; Fully Managed IT
+                  <h1 class="banner-title" data-swiper-parallax="-400">Software Development </h1>
+                  <p data-swiper-parallax="-600">From custom web platforms to 24/7 infrastructure management, we provide
+                    the complete technical backbone your business needs to scale securely and efficiently.</p>
+                  <div class="d-flex flex-column sm:flex-row gap-3" data-swiper-parallax="-800">
+                    <a href="#" class="btn btn-brand-primary" data-nav="products">Explore Services</a>
+                    <a href="#" class="btn btn-brand-light" data-nav="support">Get IT Support</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide banner-slide">
+              <div class="banner-bg" data-swiper-parallax="35%">
+                <!-- Slide 1 image: change src to use your own photo -->
+                <img src="./static/images/banner1.jpg" alt="" fetchpriority="high">
+              </div>
+              <div class="container">
+                <div class="banner-content">
+                  <span class="eyebrow" data-swiper-parallax="-200">Enterprise Technology Partner</span>
+                  <h1 class="banner-title" data-swiper-parallax="-400">Fully Managed IT
                     Solutions</h1>
                   <p data-swiper-parallax="-600">From custom web platforms to 24/7 infrastructure management, we provide
                     the complete technical backbone your business needs to scale securely and efficiently.</p>
                   <div class="d-flex flex-column sm:flex-row gap-3" data-swiper-parallax="-800">
                     <a href="#" class="btn btn-brand-primary" data-nav="products">Explore Services</a>
-                    <a href="#" class="btn btn-brand-light" data-nav="support">Schedule a Consultation</a>
+                    <a href="#" class="btn btn-brand-light" data-nav="support">Get IT Support</a>
                   </div>
                 </div>
               </div>
@@ -672,7 +691,7 @@
                     your data and your customers.</p>
                   <div class="d-flex flex-column sm:flex-row gap-3" data-swiper-parallax="-800">
                     <a href="#" class="btn btn-brand-primary" data-nav="solutions">Explore Solutions</a>
-                    <a href="#" class="btn btn-brand-light" data-nav="support">Schedule a Consultation</a>
+                    <a href="#" class="btn btn-brand-light" data-nav="support">Get IT Support</a>
                   </div>
                 </div>
               </div>
@@ -690,7 +709,7 @@
                   </p>
                   <div class="d-flex flex-column sm:flex-row gap-3" data-swiper-parallax="-800">
                     <a href="#" class="btn btn-brand-primary" data-nav="learn">Browse Training</a>
-                    <a href="#" class="btn btn-brand-light" data-nav="support">Schedule a Consultation</a>
+                    <a href="#" class="btn btn-brand-light" data-nav="support">Get IT Support</a>
                   </div>
                 </div>
               </div>
@@ -699,7 +718,6 @@
         </div>
         <div class="container banner-bar">
           <div class="banner-controls"></div>
-          <button type="button" class="banner-pause" aria-pressed="false">Pause</button>
           <div class="banner-arrows">
             <button type="button" class="banner-arrow banner-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1160,6 +1178,7 @@
   <!-- App logic -->
   <script defer src="./static/js/script.js"></script>
   <script defer src="./static/js/theme-change.js"></script>
+  <script defer src="./static/js/lang-change.js"></script>
 </body>
 
 </html>

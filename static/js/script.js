@@ -286,29 +286,19 @@
         autoplayTimeLeft: (s, time, left) => banner.style.setProperty('--slide-progress', Math.min(Math.max(1 - left, 0), 1))
       },
       loop: true,
-      speed: REDUCED_MOTION ? 0 : 1000,
-      parallax: !REDUCED_MOTION,
+      speed: 900,
+      parallax: true,
       observer: true,
       observeParents: true,
       keyboard: { enabled: true, onlyInViewport: true },
-      autoplay: REDUCED_MOTION ? false : { delay: 600, disableOnInteraction: false, pauseOnMouseEnter: false },
+      autoplay: { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: false },
       pagination: {
         el: '.banner-controls',
         clickable: true,
         bulletClass: 'banner-dot',
         bulletActiveClass: 'active',
-        renderBullet: (i, cls) => '<button type="button" class="' + cls + '" aria-label="Show slide ' + (i + 1) + '"></button>'
+        renderBullet: (i, cls) => '<button type="button" class="' + cls + '" aria-label="Show slide ' + (i + 1) + '">0' + (i + 1) + '</button>'
       }
-    });
-
-    const pause = $('.banner-pause');
-    if (pause && REDUCED_MOTION) pause.hidden = true;
-    on(pause, 'click', () => {
-      const stop = pause.getAttribute('aria-pressed') !== 'true';
-      swiper.params.autoplay.pauseOnMouseEnter = !stop;
-      stop ? swiper.autoplay.stop() : swiper.autoplay.start();
-      pause.setAttribute('aria-pressed', String(stop));
-      pause.textContent = stop ? 'Play' : 'Pause';
     });
   }
 
@@ -325,7 +315,7 @@
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (header && home) header.classList.toggle('is-top', y <= 8 && home.style.display !== 'none');
       if (top) {
-        top.classList.toggle('show', y > 300);
+        top.classList.toggle('show', y > 40);
         top.style.setProperty('--progress', max > 0 ? Math.min(y / max, 1) : 0);
       }
     });
